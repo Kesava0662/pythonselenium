@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  selenium-tests:
+    build: .
+    container_name: lenovo
+    environment:
+      - DISPLAY=:99
+    volumes:
+      - "./features:/app/features/"
+           # Map local reports folder
+      # - ./screenshots:/app/screenshots  # Map local screenshots folder
+    shm_size: 2g                  # Prevent Chrome crashes due to /dev/shm
+    command: 
+      sh -c "Xvfb :99 -screen 0 1920x1080x24 &
+             behave -f pretty -f allure_behave.formatter:AllureFormatter -o /app/reports/features_output
+             "

@@ -1,0 +1,19 @@
+Home Page:
+   loginPagepagetitle: "login"
+New Feature:
+   AddElementButtonXPATH: "//button[contains(.,'Add Element')]"
+The Internet:
+   AddRemovelinkLinkXPATH: "//a[contains(.,'Add/Remove Elements')]"
+Add Remove:
+   Deletecommon_buttonButtonXPATH: "//button[contains(.,'Delete')]"
+   Deletecommon_imgImageXPATH: "//button[contains(.,'Delete')]"
+   Deletecommon_labelLabelXPATH: "//button[contains(.,'Delete')]"
+   Deletecommon_linkLinkXPATH: "//button[contains(.,'Delete')]"
+   Deletecommon_TBTextBoxXPATH: "//button[contains(.,'Delete')]"
+   Refresh_U_buttonButtonXPATH: "//button[contains(.,'Add Element')]"
+   Refresh_U_imgImageXPATH: "//button[contains(.,'Add Element')]"
+   Refresh_U_labelLabelXPATH: "//button[contains(.,'Add Element')]"
+   Refresh_U_linkLinkXPATH: "//button[contains(.,'Add Element')]"
+   Refresh_U_pagePageXPATH: "//button[contains(.,'Add Element')]"
+   DefaultpagepageTitle: ""
+   messageLabeltext: ""

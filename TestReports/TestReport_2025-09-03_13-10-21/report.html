@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv = "content-type" content = "text/html; charset=UTF-8" />
+<title> https://the-internet.herokuapp.com/_ Test Execution Report</title>
+<script type = "text/javascript" src = "http://code.jquery.com/jquery-1.6.2.min.js" ></script>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script type="text/javascript">
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawChart);
+function drawChart() {
+var data = google.visualization.arrayToDataTable([
+['Type', 'Count'],
+['Passed',     0],
+['Failed',      0],
+['Pending',  0],
+['Skipped', 0],
+['Ignored',    0]
+]);
+var options = {
+title: 'Execution Summary',colors: ['Green', 'Red', '#CCCCFF', '#D47BED', '#FFFF85']
+};
+var chart = new google.visualization.PieChart(document.getElementById('piechart'));
+chart.draw(data, options);
+}
+</script>
+<style type = "text/css">
+body{
+                color: #000000;
+                font-family: Arial,Liberation Sans, DejaVu Sans,sans-serif;
+                line-height: 130 %;
+            }
+            h1 {
+                font-family: Trebuchet MS, Liberation Sans,DejaVu Sans, sans-serif;
+                font-size: 170 %;
+                font-weight: bold;
+            }
+            h2 {
+                font-family: Trebuchet MS, Liberation Sans,DejaVu Sans, sans-serif;
+                font-size: 16px;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+            h3 {
+                font-family: Trebuchet MS, Liberation Sans,DejaVu Sans, sans-serif;
+                font-size: 15px;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+            a.bar
+            {
+                text-decoration: none;
+                display: block;
+                line-height: 1px;
+            }
+            .description
+            {
+                font-style: italic;
+            }
+            .log
+            {                
+                white-space: pre-wrap;
+                display: block;
+                margin: 0px;
+            }
+            .errorMessage
+            {
+                width: 600px;
+                color: Red;
+                font-weight: bold;font-size:13px;
+            }
+            .errorIDs{
+                
+                font-weight: bold;font-size:13px;
+            }
+             .errorTags{
+                
+                font-weight: bold;font-size:13px;
+            }
+            .error_display {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			display:block;
+			width : 500px; /* this could be defined on any parent */
+		  }
+            .errorMessage xmp
+            {width:70% !important;}
+            .stackTrace
+            {
+                width: 600px;
+                white-space: pre-wrap;
+                font-style: italic;
+                color: Red;
+                display: block;
+            }
+            table.testEvents
+            {
+                border: solid 1px #e8eef4;
+                border-collapse: collapse;
+            }
+            table.testEvents td
+            {
+                vertical-align: top;
+                padding: 5px;
+                border: solid 1px #e8eef4;font-size:13px;
+            }
+            table.testEvents th
+            {
+                padding: 5px 4px;
+                text-align: left;
+                background-color: #127FAC;
+                border: solid 1px #127FAC;font-size:12px;color: #FFFFFF;                
+            }
+            .comment
+            {
+                font-style: italic;
+                font-size: smaller;
+            }
+            .startupBar
+            {
+                background-color: #EEEEEE;
+                cursor: default;
+            }
+            
+            .colorSucceeded
+            {
+                background-color: #90ED7B;
+            }
+            .colorIgnored
+            {
+                background-color: #FFFF85;
+            }
+            .colorPending
+            {
+                background-color: #D47BED;
+            }            
+            .colorNothingToRun
+            {
+                background-color: #CCCCFF;
+            }
+            .colorSkipped
+            {
+                background-color: #CCCCFF;
+            }
+            .colorInconclusive
+            {
+                background-color: #7BEDED;
+            }
+            .colorCleanupFailed
+            {
+                background-color: #FFCCCC;
+            }
+            .colorRandomlyFailed
+            {
+                background-color: #EDB07B;
+            }
+            .colorFailed
+            {
+                background-color: #ED5F5F;
+            }
+            .colorInitializationFailed
+            {
+                background-color: #FF0000;
+            }
+            .colorFrameworkError
+            {
+                background-color: #FF0000;
+            }
+            ul.subNodeLinks
+            {
+                padding-left: 20px;
+                margin: 0px;
+            }
+            ul.subNodeLinks li
+            {
+                list-style: none;
+            }
+
+            /* views general */
+            div.scrollable
+            {
+                /*overflow: auto; -thsi has to be set from js, because of an IE9 bug */
+            }
+            div.viewbox
+            {
+                position: relative;
+                border: 3px solid #e8eef4;
+            }
+            div.viewbox table
+            {
+                border: 0px;
+            }
+
+            /* testview */
+            #testview
+            {
+                padding-top: 23px;
+            }
+
+            table.testview-items td
+            {
+                vertical-align: bottom;
+                padding: 0px 1px 0px 1px;
+            }
+            td.right-padding, td.left-padding
+            {
+                width: 25px;
+                min-width: 25px;
+            }
+            table.testview-items a.bar
+            {
+                width: 5px;
+            }
+            table.testview-items tr.testview-items-row
+            {
+                height: 60px;
+            }
+
+            /* scale */
+            table.vertical-scale
+            {
+                position: absolute;
+                top: 23px;
+                left: 0px;
+                width: 100 %;
+                z-index: -100;
+            }
+            table.vertical-scale td, tr.horizontal-scale td
+            {
+                font-size: 60 %;
+                line-height: normal;
+            }
+            table.vertical-scale tr.scale-max, table.vertical-scale tr.scale-mid
+            {
+                height: 30px;
+            }
+            tr.horizontal-scale, table.vertical-scale tr.scale-min
+            {
+                height: 12px;
+            }
+
+            td.scale-max-label, td.scale-mid-label, td.scale-min-label
+            {
+                border-top: solid 1px #E6E6E6;
+                text-align: left;
+                vertical-align: top;
+            }
+            td.scale-10-label
+            {
+                border-left: solid 1px #E6E6E6;
+                text-align: left;
+                vertical-align: bottom;
+                padding-left: 1px;
+            }
+            tr.scale-mid td, tr.scale-min td, tr.scale-max td
+            {
+                border-top: solid 1px #E6E6E6;
+            }
+
+
+            /* bar-control */
+            #bar-control
+            {
+                font-size: 60 %;
+                line-height: normal;
+                position: absolute;
+                right: 0px;
+                top: 0px;
+            }
+            #bar-control label
+            {
+                font-weight: bold;
+                vertical-align: middle;
+            }
+            #bar-control .option
+            {
+                vertical-align: middle;
+                text-transform: lowercase;
+            }
+            #bar-control input[type='checkbox']
+            {
+                padding: 0 2px 0 3px;
+            }
+            #bar-control input
+            {
+                vertical-align: top;
+                height: 12px;
+                margin: 0px;
+                padding: 0px;
+            }
+            #bar-control div
+            {
+                float: right;
+                margin: 3px 5px 3px 5px;
+            }
+
+
+            /* timeline view */
+            #timelineview
+            {
+                padding-top: 5px;
+            }
+            table.timelineview a
+            {
+                height: 20px;
+            }
+            table.timelineview td
+            {
+                vertical-align: bottom;
+                padding: 0px 1px 0px 0px;
+                border: 0px;
+            }
+            tr.thread-items-row
+            {
+                height: 25px;
+            }
+            tr.thread-items-row td
+            {
+                vertical-align: bottom;
+            }
+            td.thread-label
+            {
+                padding: 0px 6px 0px 6px;
+                text-align: right;
+                line-height: 18px;
+                vertical-align: bottom;
+            }
+            th.thread-label
+            {
+                padding: 3px 6px 0px 6px;
+                line-height: 18px;
+                text-align: left;
+                vertical-align: bottom;
+            }
+            .ul_heading{padding: 1px 0px 2px 16px;font-size:14px;}
+            .h1_heading{margin: 0px;font-size:24px;}
+             .logo_default{position: relative;height: 55px;width: 130px;background-size: 80% auto;}
+            .testEvents tr td a{font-size:13px;}
+            .ul_stepsummary{padding: 1px 0px 2px 16px;font-size:14px;margin: 2px;}
+            .h3_failed{color:#ED5F5F;font-weight:bold;}
+            .h3_success{color:#32CD32;font-weight:bold;}
+</style>
+</head>
+<body>
+<table class="testEvents" width="100%">
+<tr><td>
+<img class="logo_default" src="https://www.algoshack.com/wp-content/uploads/2020/07/logo-05.png" onerror="this.style.display = 'none'"  alt="AlhoShack_logo">
+<h1 class="h1_heading" > https://the-internet.herokuapp.com/_ Test Execution Report </h1>
+<ul class="ul_heading">
+<li>Project: https://the-internet.herokuapp.com/_</li>
+<li>Start Time: 09/03/2025 13:10:04</li>
+<li>Test Assemblies: https://the-internet.herokuapp.com/_.dll</li>
+<li>Duration: 00h 00m 00s 000ms</li>
+</ul>
+</td>
+<td><div id = "piechart" style = "width: 400px; height: 200px;" ></div></td>
+</tr>
+</table>
+<h2> Result: all tests passed </h2>
+<table class="testEvents">
+<tr>
+<th colspan = "2" > Success rate</th>
+<th>Tests</th>
+<th>Succeeded</th>
+<th>Failed</th>
+<th>Pending</th>
+<th>Ignored</th>
+<th>Skipped</th>
+</tr>
+<tr>
+<td>
+-2147483648%
+</td>
+<td>
+<table class="timelineview" cellpadding="0" cellspacing="0">
+<tr>
+</tr>
+</table>
+</td>
+ <td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</table>
+<h2>Feature Summary</h2>
+<table class="testEvents">
+<tr>
+<th>Feature</th>
+<th colspan = "2"> Success rate</th>
+<th>Tests</th>
+<th>Succeeded</th>
+<th>Failed</th>
+<th>Pending</th>
+<th>Ignored</th>
+<th>Skipped</th>
+<th>Duration</th>
+</tr>
+</table>
+<h2>Scenario Summary</h2>
+<a name = "scenarioSummary" />
+<h2>Execution Details</h2>
+</body>
+</html>
+
